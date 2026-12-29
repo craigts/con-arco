@@ -1,0 +1,151 @@
+/* Con Arco's website. The colours are the studio's: the green wall, the red
+   rug with its navy and ochre border, maple. No outside fonts or scripts. */
+:root {
+	--wall: #234236;
+	--wall-deep: #172e26;
+	--rug: #7f1c15;
+	--navy: #1d2740;
+	--ochre: #e39a3b;
+	--maple: #f8e6c0;
+	--display: Baskerville, "Baskerville Old Face", "Libre Baskerville", Georgia, "Noto Serif", serif;
+	--text: "Gill Sans", "Gill Sans Nova", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+	--edge: clamp(1.25rem, 5vw, 5rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--wall); -webkit-text-size-adjust: 100%; }
+body {
+	margin: 0;
+	background: var(--wall);
+	color: var(--maple);
+	font: 400 clamp(1.125rem, 0.4vw + 1rem, 1.3125rem)/1.5 var(--text);
+	overflow-x: hidden;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, p, ul { margin: 0; }
+h2 { font: 600 clamp(1.9rem, 2.6vw + 1rem, 3.1rem)/1.12 var(--display); text-wrap: balance; }
+a { color: var(--ochre); text-underline-offset: 0.18em; }
+a:hover { color: var(--maple); }
+:focus-visible { outline: 3px solid var(--ochre); outline-offset: 4px; }
+
+/* ---- The cello you can play ---- */
+.hero {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+	min-height: min(100svh, 60rem);
+	overflow: hidden;
+	background: linear-gradient(90deg, var(--wall-deep), var(--wall) 45%, #2d5344 78%, var(--wall));
+}
+.intro {
+	position: relative;
+	z-index: 2;
+	align-self: center;
+	padding: 3rem 0 3rem var(--edge);
+	pointer-events: none;
+}
+.intro h1 img { width: min(100%, 34rem); height: auto; margin-left: -0.3rem; }
+.intro p { max-width: 27rem; margin-top: 1.25rem; font-size: 1.2em; line-height: 1.42; }
+.intro .where { font-size: 1em; color: #d9cda6; }
+.stage { position: relative; min-height: 34rem; }
+.cello {
+	position: absolute;
+	/* The place the bow plays, 0.55 down the picture, sits a little below
+	   the middle of the screen. */
+	top: 54%;
+	left: 50%;
+	width: min(100%, 42rem);
+	aspect-ratio: 1300 / 2470;
+	transform: translate(-50%, -55%);
+	touch-action: pan-y;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+}
+.cello img { width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0.5rem 1.5rem 2rem rgb(6 16 12 / 0.55)); }
+.cello canvas { position: absolute; top: 0; left: -60%; width: 220%; height: 100%; pointer-events: none; }
+.playable .cello { cursor: none; }
+.play {
+	position: absolute;
+	z-index: 3;
+	right: var(--edge);
+	bottom: 1.5rem;
+	left: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.6rem;
+	pointer-events: none;
+}
+.play p { padding: 0.35rem 0.9rem; border-radius: 0.3rem; background: rgb(23 46 38 / 0.9); font-size: 0.95em; line-height: 1.35; }
+.play button {
+	min-height: 2.75rem;
+	padding: 0.4rem 1.3rem;
+	border: 0;
+	border-radius: 0.3rem;
+	background: var(--maple);
+	color: var(--navy);
+	font: 600 1.15rem/1.2 var(--display);
+	cursor: pointer;
+	pointer-events: auto;
+}
+.play button:hover { background: #fff3d8; }
+
+/* ---- The two hands, on the sides they are on when you sit down ---- */
+.hands { display: grid; grid-template-columns: 1fr 1fr; background: var(--wall-deep); }
+.hands img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.hands .bow img { object-position: 46% 50%; }
+.hands > div > div { padding: clamp(1.75rem, 3.5vw, 3.25rem) var(--edge) clamp(2.5rem, 5vw, 4.5rem); }
+.hands p { max-width: 32rem; margin-top: 0.9rem; }
+
+/* ---- The studio ---- */
+.studio { position: relative; }
+.studio img { width: 100%; height: min(90svh, 56vw); object-fit: cover; object-position: 50% 62%; }
+.studio div { padding: clamp(2.5rem, 6vw, 5.5rem) var(--edge); }
+.studio p { max-width: 38rem; margin-top: 1rem; }
+
+/* ---- The rug: its border is drawn from the one in the game ---- */
+.floor { padding: 0 max(0.75rem, calc(var(--edge) - 2.5rem)) clamp(2.5rem, 6vw, 5rem); }
+.rug {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 2rem clamp(2rem, 6vw, 6rem);
+	padding: clamp(1.75rem, 4.5vw, 4rem);
+	border: clamp(26px, 3.6vw, 48px) solid var(--navy);
+	border-image: url("img/rug.svg") 40 round;
+	background: var(--rug);
+	background-clip: padding-box;
+}
+.rug p { max-width: 32rem; margin-top: 0.9rem; }
+.rug ul { padding: 0; list-style: none; align-self: center; }
+.rug li { padding: 0.6rem 0; }
+.rug li + li { border-top: 2px dashed rgb(227 154 59 / 0.55); }
+
+footer {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 2rem;
+	padding: 1.75rem var(--edge) 2.25rem;
+	background: var(--wall-deep);
+	font-size: 0.95em;
+}
+footer span { margin-right: auto; }
+
+/* ---- The privacy page ---- */
+.policy { max-width: 42rem; padding: clamp(2rem, 6vw, 5rem) var(--edge) 4rem; box-sizing: content-box; }
+.policy .home img { width: 11rem; height: auto; }
+.policy h1 { margin-top: 2rem; font: 600 clamp(2.2rem, 3vw + 1rem, 3.4rem)/1.1 var(--display); }
+.policy h2 { margin-top: 2.4rem; font-size: 1.6rem; }
+.policy p { margin-top: 0.8rem; }
+
+@media (max-width: 52rem) {
+	.hero { grid-template-columns: 1fr; min-height: 0; }
+	/* The neck comes out from under the words. */
+	.intro { padding: 1.75rem var(--edge) 1.5rem; background: var(--wall-deep); }
+	.intro h1 img { width: min(82%, 24rem); }
+	.stage { height: min(33rem, 141vw); min-height: 0; overflow: hidden; }
+	.cello { width: min(100vw, 30rem); top: 0; transform: translate(-50%, -20%); }
+	.play { right: 0; padding: 0 1rem; }
+	.hands, .rug { grid-template-columns: 1fr; }
+	.hands .left > div { padding-bottom: 2.5rem; }
+	.studio img { height: 62vw; }
+}

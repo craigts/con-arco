@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Con Arco: play a cello in VR</title>
+<meta name="description" content="Con Arco puts a cello in front of you in a small recording studio. Draw the bow, press the strings and listen. Coming to Meta Quest.">
+<meta name="theme-color" content="#172e26">
+<link rel="icon" href="img/icon.webp" type="image/webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+	<section class="hero">
+		<div class="intro">
+			<h1><img src="img/title.webp" width="1400" height="330" alt="Con Arco"></h1>
+			<p>Sit down in a small recording studio, pick up the bow and play a cello in VR.</p>
+			<p class="where">Coming to Meta Quest 2, Quest Pro, Quest 3 and Quest 3S, in Early Access.</p>
+		</div>
+		<div class="stage">
+			<div class="cello">
+				<img src="img/cello.webp" width="1300" height="2470" alt="The front of the cello from the game" draggable="false">
+				<canvas aria-hidden="true"></canvas>
+			</div>
+			<div class="play">
+				<p aria-live="polite">Press on the cello and draw the bow from side to side. It plays Bach.</p>
+				<button type="button">Play it for me</button>
+			</div>
+		</div>
+	</section>
+
+	<section class="hands" aria-label="How you play">
+		<div class="left">
+			<img src="img/fingerboard.webp" width="1390" height="1042" loading="lazy" alt="Looking down the fingerboard, with marks where the fingers go">
+			<div>
+				<h2>Your left hand finds the note</h2>
+				<p>Four buttons are your four fingers. Slide your hand along the neck to reach higher notes, with lines on the fingerboard to show where each finger lands. Rock your hand for vibrato, or switch to slide mode and glide between notes.</p>
+			</div>
+		</div>
+		<div class="bow">
+			<img src="img/bow.webp" width="1800" height="1013" loading="lazy" alt="The bow resting on the cello's strings">
+			<div>
+				<h2>Your right hand draws the bow</h2>
+				<p>Tilt it to reach another string, or to play two at once. Move it faster for a louder note, press for a stronger one. You feel the string buzz through the controller. Pull the trigger to pluck instead.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="studio">
+		<img src="img/studio.webp" width="1800" height="1013" loading="lazy" alt="The studio: a cello on a red rug, a microphone, a sofa and wood panels">
+		<div>
+			<h2>Every note is a real cello</h2>
+			<p>The notes were recorded one at a time, played softly, medium and loudly on every string. The game picks the one that fits how you are bowing. The recordings are from the University of Iowa Electronic Music Studios.</p>
+			<p>There is no score and no timer. “Con arco” is written in sheet music to say: play with the bow.</p>
+		</div>
+	</section>
+
+	<div class="floor">
+		<section class="rug">
+			<div>
+				<h2>Never held a cello?</h2>
+				<p>A short tutorial shows you five things, one at a time: bow a string, change strings, press a note, move up the neck, and pluck. It waits until you have done each one.</p>
+			</div>
+			<ul>
+				<li>Play sitting or standing, in one place</li>
+				<li>No account, no ads, no internet connection needed</li>
+				<li>Collects no data</li>
+				<li>Sounds best with headphones</li>
+			</ul>
+		</section>
+	</div>
+</main>
+<footer>
+	<span>Cosmo Sound Studios</span>
+	<a href="https://github.com/craigts/con-arco/issues">Contact</a>
+	<a href="privacy/">Privacy policy</a>
+</footer>
+<script src="cello.js" type="module"></script>
+</body>
+</html>
