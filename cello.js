@@ -56,6 +56,7 @@ const levels = STRINGS.map(() => 0); // How hard each string is sounding, 0 to 1
 const bow = { x: 0.62, y: 0.545, speed: 0, moved: 0, string: 1.5, aim: 1.5 }; // Between strings 1 and 2.
 let alone = false; // The button's own bowing.
 let held = false;
+let byTouch = matchMedia("(pointer: coarse)").matches; // A finger, not a mouse.
 let last = null; // The pointer's last place and time.
 let audio = null;
 let bowGain = null; // How hard the bow plays, over every note.
@@ -77,16 +78,33 @@ const file = fetch("sound/notes.wav").then((answer) => {
 });
 file.catch(() => {}); // Told to the visitor when they play.
 
-async function startSound() {
+// Browsers allow sound only from inside certain events. A mouse's press is one,
+// a finger's is not: Android waits until it lifts, and an iPhone wants a tap, not
+// a stroke. So this is called at both ends of a touch, and `resume` right away,
+// not after waiting for the notes: by then an iPhone has forgotten the tap.
+function startSound() {
 	if (!audio) {
+		// Else an iPhone's silent switch also silences the cello.
+		if (navigator.audioSession) navigator.audioSession.type = "playback";
 		audio = new (window.AudioContext || window.webkitAudioContext)();
+		audio.addEventListener("statechange", tellHint);
 		bowGain = audio.createGain();
 		bowGain.gain.value = 0;
 		const limiter = audio.createDynamicsCompressor();
 		bowGain.connect(limiter).connect(audio.destination);
-		notes = await audio.decodeAudioData(await file);
+		file.then((data) => audio.decodeAudioData(data)).then((buffer) => { notes = buffer; }).catch(noSound);
 	}
-	if (audio.state !== "running") await audio.resume();
+	// Refused or left waiting when it is too early: the next event tries again.
+	if (audio.state !== "running") audio.resume().catch(() => {});
+}
+
+// By finger the first stroke is silent, so say what to do about it.
+function tellHint() {
+	let words = hint.textContent;
+	if (audio && audio.state === "running") words = "Draw the bow from side to side. It plays Bach.";
+	else if (held && byTouch) words = "No sound yet: tap the cello once, then bow again.";
+	else if (byTouch) words = "Tap the cello once to turn on the sound, then draw the bow from side to side. It plays Bach.";
+	if (hint.textContent !== words) hint.textContent = words;
 }
 
 // Starts song note `index` at `time` and ends `before` there, as in a slur:
@@ -138,10 +156,11 @@ function bowHeight(y) {
 
 cello.addEventListener("pointerdown", (event) => {
 	if (event.button !== 0) return;
-	startSound().catch(noSound);
+	startSound();
 	cello.setPointerCapture(event.pointerId);
 	setAlone(false);
 	held = true;
+	byTouch = event.pointerType !== "mouse";
 	last = place(event);
 	bow.x = last.x;
 	bow.y = bowHeight(last.y);
@@ -156,7 +175,10 @@ cello.addEventListener("pointermove", (event) => {
 	if (held && last) {
 		const seconds = Math.max((point.time - last.time) / 1000, 0.004);
 		const speed = Math.abs(point.x - last.x) / seconds;
-		if (speed > 0.05) bow.moved = point.time;
+		if (speed > 0.05) {
+			bow.moved = point.time;
+			if (audio.state !== "running") tellHint();
+		}
 		bow.speed += (speed - bow.speed) * 0.35;
 	}
 	bow.x = point.x;
@@ -171,6 +193,8 @@ function release() {
 }
 cello.addEventListener("pointerup", release);
 cello.addEventListener("pointercancel", release);
+// The ends of a touch that count as the visitor's wish to hear something.
+for (const name of ["pointerup", "touchend", "click"]) cello.addEventListener(name, startSound);
 
 function setAlone(on) {
 	alone = on;
@@ -180,7 +204,7 @@ function setAlone(on) {
 button.addEventListener("click", () => {
 	setAlone(!alone);
 	bow.y = 0.55;
-	startSound().catch(noSound);
+	startSound();
 	run();
 });
 
@@ -335,4 +359,5 @@ function drawBow(unit, height) {
 }
 
 hero.classList.add("playable");
+tellHint();
 new ResizeObserver(resize).observe(canvas);
